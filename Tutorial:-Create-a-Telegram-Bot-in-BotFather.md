@@ -56,6 +56,6 @@ If all is fine, the next message from BotFather gives you the Token of your bot.
 
 This token is very important because with it you can communicate with the [Telegram Bot Api](https://core.telegram.org/bots/api) and make your bot start working.
 
-[RaveGen](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator>) only needs this token to generate a basic bot and them deploy it in Heroku for that your people start to use it. And start boasting that you have a bot on telegram.
+[RaveGen](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator) only needs this token to generate a basic bot and them deploy it in Heroku for that your people start to use it. And start boasting that you have a bot on telegram.
 
 
