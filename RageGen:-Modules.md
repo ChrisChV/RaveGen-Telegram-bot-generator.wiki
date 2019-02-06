@@ -18,15 +18,14 @@ The modules are in the directory `modules` on the root of the Rave project. Each
 The name of a module file has to been the same name of the function handler inside the file. Depending of the handler type, you must write the module. If you want to see some examples, you must run `ravegen init -m` and the program will generate example modules in the `modules` directory.
 
 ### Command Handler
-The name of the module file and the function handler are the command that the function response. If the handler hasn't 
-arguments, then you only must write the function:
+The name of the module file and the function handler are the command that the function going to response. If the handler hasn't arguments, then you only must write the function:
 
 ```python
 def start(bot,update):
 	update.effective_message.reply_text("I'm a bot, please talk to me!")
 ```
 
-If the handler has arguments, then you must specificate that the function is a Command Handler with `#@Command` and that it will recive arguments with `#@Args`. This two tags have to be write on the beginning of the file:
+If the handler has arguments, then you must specificate that the function is a Command Handler with `#@Command` tag and that it will receive arguments with `#@Args` tag. This two tags have to be write on the beginning of the file:
 
 ```python
 #@Command
