@@ -6,7 +6,7 @@ This directory stores the configuration file `ravegen.conf`, `requirements` file
 
 ### Modules
 
-In this directory are the modules of the bot. Each module is a Handler function. If you run `ravegen init -m` the program creates the skeleton and example modules.
+In this directory are the modules of the bot. If you run `ravegen init -m` the program creates the skeleton and example modules. More information about Modules in [RageGen: Modules](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/RageGen:-Modules)
 
 ### Bot
 
