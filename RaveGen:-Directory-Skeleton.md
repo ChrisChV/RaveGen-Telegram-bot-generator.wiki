@@ -2,7 +2,7 @@ A Rave project has the follow directories:
 
 ### Config
 
-This directory stores the configuration file `ravegen.conf` and the requirements file. In the configuration is the token of the bot, the type of deploy, the webhook url, and other things that you can change. In the requirements file are the libraries, dependencies and requirements that the Cloud server needs to install to run your bot.
+This directory stores the configuration file `ravegen.conf`, `requirements` file and `runtime` file. In the configuration is the token of the bot, the type of deploy, the webhook url, and other things that you can change. In the requirements file are the libraries, dependencies and requirements that the Cloud server needs to install to run your bot. In runtime file is the version of python that the Cloud server runs.
 
 ### Modules
 
