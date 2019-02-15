@@ -11,49 +11,95 @@ On [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-
 
 # Modules
 
-The modules are in the directory `modules` on the root of the Rave project. Each module contains a [Handler](https://python-telegram-bot.readthedocs.io/en/stable/telegram.ext.handler.html) of [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot).
+The modules are in the directory `modules` on the root of a Rave project. You can write a module in two ways:
 
-## Structure
+## With @RaveGen
 
-The name of a module file has to been the same name of the function handler inside the file. Depending of the handler type, you must write the module. If you want to see some examples, you must run `ravegen init -m` and the program will generate example modules in the `modules` directory.
+A module function has the follow structure:
+
+```python
+def name_of_module(message):
+    ### Do something here with the message
+
+    reply = something ##Build the reply message
+    return reply
+```
+This is the structure for all types of handlers. Now, depending of the handler type, you must write one decorator or another. If you want to see some examples, you must run `ravegen init -m` and the program will generate example modules in the `modules` directory.
 
 ### Command Handler
-The name of the module file and the function handler are the command that the function going to response. If the handler hasn't arguments, then you only must write the function:
+
+The name of the module function are the command that the function going to response. To tell RaveGen that it is a command, you must write `@Command` decorator:
 
 ```python
-def start(bot,update):
-	update.effective_message.reply_text("I'm a bot, please talk to me!")
+from ravegen import *
+
+@RaveGen
+@Command
+def start(message):
+	return 'Hello, tell me something'
 ```
 
-If the handler has arguments, then you must specificate that the function is a Command Handler with `#@Command` tag and that it will receive arguments with `#@Args` tag. This two tags have to be write on the beginning of the file:
+In the previous example that you don't expect arguments. If you do, the  arguments are on the `message` variable:
 
 ```python
-#@Command
-#@Args
+from ravegen import *
+
+@RaveGen
+@Command
+def caps(message):
+	if message == '':
+		return 'The argument is missing'
+	return message.upper()
+```
+On the bot, all text next to the `/caps` command are in `message` variable.
+
+### Message Handler
+Depends of the Filter, you must write one decorator or another. For a Message Handler with a text Filter, you must write the `@Text` decorator:
+
+```python
+from ravegen import *
+
+@RaveGen
+@Text
+def echo(message):
+	return message
+```
+This example response to any text message (without a command in the front) with the same text. 
+
+### Error Handler
+For a Error Handler, you must write the `@Error` decorator:
+
+```python
+from ravegen import *
+
+@RaveGen
+@Error
+def error(message):
+	return 'ERROR: ' + message
+```
+
+## Without @RaveGen
+
+If you wan't to use the @RaveGen wrapper, you can write the module functions with [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) code and only erase @RaveGen decorator.
+
+```python
+from ravegen import *
+
+@Command(passArgs=True)
 def caps(bot, update, args):
 	text_caps = ' '.join(args).upper()
 	update.effective_message.reply_text(text_caps)
 ```
 
-### Message Handler
-For a Message Handler with a text Filter, you must write the `#@Text` tag:
-
 ```python
-#@Text
+from ravegen import *
+
+@Text
 def echo(bot, update):
 	update.effective_message.reply_text(update.effective_message.text)
 ```
 
-### Error Handler
-For a Error Handler, you must write the `#@Error` tag:
-
-```python
-#@Error
-def error(bot, update, error):
-	log = "Update " + str(update) + " caused error " + str(error)
-	print(log)
-```
-
+Note that in the caps example, you must write `passArgs=True` in `@Command` decorator to tell [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) that your command receives arguments. With `@RaveGen` you don't need specify this, RaveGen takes care of it. With RaveGen you only cares about the reply message.
 
 
 
