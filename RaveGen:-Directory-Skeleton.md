@@ -14,4 +14,7 @@ This directory is created when you run `ravegen create` or `revegen deploy`. It 
 
 ### Log
 
-Here is the log file when logs and erros of Ravegen. If the option `log` in the file `config/ravegen.conf` is `no`, then errors and logs won't write on log file.
+Here is the log file when logs and erros of RaveGen. If the option `log` in the file `config/ravegen.conf` is `no`, then errors and logs won't write on log file.
+
+### Lib (Google App Engine)
+When you deploy the bot in Google App Engine, RaveGen creates `lib` directory. Here RaveGen download the libraries specified in `config/requirements`.
