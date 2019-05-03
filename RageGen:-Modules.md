@@ -1,6 +1,6 @@
 # Introduction
 
-The bots on Telegram are chats that automatically response to certain commands (/start, /caps, /other, etc) or to specific types of messages (text, images, stickers, etc). This responses are separated functions that do something depending of the command or message. In a Rave project, this functions are called modules.
+The bots on Telegram are chats that automatically response to certain commands (/start, /caps, /other, etc), to specific types of messages (text, images, stickers, etc) or menus. This responses are separated functions that do something depending of the command or message. In a Rave project, this functions are called modules.
 
 # Handler
 On [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot), a [Handler](https://python-telegram-bot.readthedocs.io/en/stable/telegram.ext.handler.html) is a function that response to commands and messages. At the moment, RaveGen supports the follow Handlers:
@@ -8,6 +8,7 @@ On [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-
 - [Command Handler](https://python-telegram-bot.readthedocs.io/en/stable/telegram.ext.commandhandler.html): With and without arguments. Function that response to commands.
 - [Message Handler](https://python-telegram-bot.readthedocs.io/en/stable/telegram.ext.messagehandler.html): Only with the Text Filter. Function that response to messages.
 - Error Handler: Function that response to errors.
+- [Callback Query Handler](https://python-telegram-bot.readthedocs.io/en/stable/telegram.ext.callbackqueryhandler.html): Function that response to callback queries.
 
 # Modules
 
