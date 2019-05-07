@@ -44,7 +44,7 @@ A example of a button:
 When you press the GitHub button, the bot is going to open the url https://github.com/ChrisChV.
 
 ### Rave Function queries:
-This query call a function that has been marked with [`@RaveFunction` decorator](https://github.com/ChrisChV). The command has the follow structure:
+This query call a function that has been marked with [`@RaveFunction` decorator](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/RaveGen:-Rave-Functions). The command has the follow structure:
 ```python
 "function::<function_to_call>"
 "function::<function_to_call> <name_of_param>::<value> <...>::<...>"
