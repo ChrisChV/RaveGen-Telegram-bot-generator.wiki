@@ -79,6 +79,19 @@ def error(message):
 	return 'ERROR: ' + message
 ```
 
+### Callback Query Handler
+
+RaveGen internally has a Callback Query Handler that handlers the Button queries in [inline menus](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/RaveGen:-Menus).
+If you want to override this Handler, you must write the `@CallBack` decorator:
+
+```python
+@RaveGen
+@CallBack
+def callback(query):
+	return "Test"
+```
+This example override the Callback Query Handler, and now the response for all queries is going to be `Test`
+
 ## Without @RaveGen
 
 If you wan't to use the @RaveGen wrapper, you can write the module functions with [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) code and only erase @RaveGen decorator.
