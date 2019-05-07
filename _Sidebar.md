@@ -1,9 +1,9 @@
 [Home](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki)
 
-**Tutorials**
+## Tutorials
 - [Tutorial: Create a Telegram Bot in BotFather](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/Tutorial:-Create-a-Telegram-Bot-in-BotFather)
 
-**Documentation**
+## Documentation
 - [RaveGen: Commands](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/RaveGen:-Commands)
 - [RaveGen: Directory Skeleton](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/RaveGen:-Directory-Skeleton)
 - [RaveGen: Modules](https://github.com/ChrisChV/RaveGen-Telegram-bot-generator/wiki/RageGen:-Modules)
