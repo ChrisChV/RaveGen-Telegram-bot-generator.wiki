@@ -54,3 +54,33 @@ You can write a lot of parameters. A example of a button:
 ('Test me', "function::funcTest, message::Test:, num::10")
 ```
 When you press the Test me button, the bot is going to call the Rave Function `funcTest` with the parameters `message = "Test"` and `num = "10"`
+
+## Menu
+
+With the examples above, you can create the follow menu:
+
+```python
+menu = [[('Hello', "command::caps, args::Hello World"), ('GitHub', "url::https://github.com/ChrisChV")],
+ [('Test me', 'function::funcTest, message::Test:, num::10')]]
+```
+
+## Message
+
+You must be return the menu next to the message:
+
+```python
+return "This is a test of buttons:", menu
+```
+The final function is as follow:
+```python
+from ravegen import *
+
+@RaveGen
+@Command
+def buttons(message):
+    menu = [[('Hello', "command::caps, args::Hello World"), ('GitHub', "url::https://github.com/ChrisChV")],
+ [('Test me', 'function::funcTest, message::Test:, num::10')]]
+    return "This is a test of buttons:", menu
+```
+
+You can generate this module with the command `ravegen init -m`
